@@ -1,5 +1,5 @@
 == Jenkins Cloud Slaves provisioning
- * SSL, UsernamePassword based credentials to docker connection.
+ * TLS (rsa,ecdsa) based credentials connection to docker daemon.
  * Slave image pulling strategies.
  * Exact configuration for container lifecycle:
    * pull
