@@ -10,3 +10,4 @@
  * Jenkins slaves connection:
   * JNLP (requires working access from slave to master)
   * SSH (requires working access from master to slave)
+ * Docker fingerprints badges
