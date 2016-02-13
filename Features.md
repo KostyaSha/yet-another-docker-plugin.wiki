@@ -11,3 +11,4 @@
   * JNLP (requires working access from slave to master)
   * SSH (requires working access from master to slave)
  * Docker fingerprints badges
+ * Full shading of docker-java library (doesn't conflict with docker-traceability-plugin)
