@@ -23,5 +23,5 @@
  + Install [Groovy Label Assignment plugin](https://wiki.jenkins-ci.org/display/JENKINS/Groovy+Label+Assignment+plugin)
    
    In matrix project configuration set `Groovy script to restrict where this project can be run` to docker label with the next code: `return currentJob.getClass().toString() == "class hudson.matrix.MatrixProject" ? "master" : "docker";` where `docker` is the label from `Cloud Configuration`. This will result to:
-    - `parent` tied to `master` (or replace `"master"` with `null` to get auto node search that equals to empty label)
+    - `parent` tied to `master` (or replace `"master"` with `""` to get auto node search that equals to empty label)
     - `child` tied to `docker` label (slaves)
