@@ -15,5 +15,11 @@
  - Child (normal build that consumes `Executor`s). Should be tied to docker slaves for `one shot` builds.
  
 ####Solutions:
- - If there is only 1 label for building all childs. Tie `parent` to master or keep empty (will search automatically slave for assigning) label in `Advanced` -> `Restrict where this project can be run`. Tie `child` with label axis configuration to this single label.
- - Install [Groovy Label Assignment plugin](https://wiki.jenkins-ci.org/display/JENKINS/Groovy+Label+Assignment+plugin). Tie `parent` to `master` and `child` with `Groovy script to restrict where this project can be run` to docker label with the next code: `return currentJob.getClass().toString() == "class hudson.matrix.MatrixProject" ? "master" : "docker";` where `docker` is label from `Cloud Configuration`
+ - If there is only 1 label for building all childs. 
+    - Tie `parent` to master or keep empty (will search automatically slave for assigning) label in `Advanced` -> `Restrict where this project can be run`. 
+    - Tie `child` with label axis configuration to this single label.
+ - Install [Groovy Label Assignment plugin](https://wiki.jenkins-ci.org/display/JENKINS/Groovy+Label+Assignment+plugin). 
+   
+   In matrix project configuration set `Groovy script to restrict where this project can be run` to docker label with the next code: `return currentJob.getClass().toString() == "class hudson.matrix.MatrixProject" ? "master" : "docker";` where `docker` is the label from `Cloud Configuration`. This will result to:
+    - `parent` tied to `master` 
+    - `child` tied to `docker` label (slaves)
