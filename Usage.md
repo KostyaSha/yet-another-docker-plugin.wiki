@@ -10,15 +10,17 @@
 
 ##Matrix-project
 
+###Nuances
    Has nuances because consists of 2 types for project during execution:
  - Parent (flyweight that doesn't consume `Executor`). Must be tied to some long living slave (longer that all childs, either other child builds will be killed).
  - Child (normal build that consumes `Executor`s). Should be tied to docker slaves for `one shot` builds.
  
-####Solutions:
- - If there is only 1 label for building all childs. 
-    - Tie `parent` to master or keep empty (will search automatically slave for assigning) label in `Advanced` -> `Restrict where this project can be run`. 
-    - Tie `child` with label axis configuration to this single label.
- - Install [Groovy Label Assignment plugin](https://wiki.jenkins-ci.org/display/JENKINS/Groovy+Label+Assignment+plugin). 
+####Solutions
+ + If there is only 1 label for building all childs. 
+    - Tie `parent` to master label or keep empty (will search automatically slave for assigning) label in `Advanced` -> `Restrict where this project can be run`. 
+    - Tie `child` with label axis configuration to this single docker label.
+
+ + Install [Groovy Label Assignment plugin](https://wiki.jenkins-ci.org/display/JENKINS/Groovy+Label+Assignment+plugin)
    
    In matrix project configuration set `Groovy script to restrict where this project can be run` to docker label with the next code: `return currentJob.getClass().toString() == "class hudson.matrix.MatrixProject" ? "master" : "docker";` where `docker` is the label from `Cloud Configuration`. This will result to:
     - `parent` tied to `master` 
